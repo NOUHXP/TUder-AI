@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TutorAI - Educational App</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Animated Background for Home Page */
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .bg-animated-blue {
+            background: linear-gradient(-45deg, #1e3a8a, #3b82f6, #06b6d4, #312e81);
+            background-size: 400% 400%;
+            animation: gradientMove 10s ease infinite;
+        }
+
+        /* Hide scrollbar for cleaner chat */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans h-screen flex flex-col overflow-hidden">
+
+    <!-- Global Navigation Bar -->
+    <nav class="h-16 bg-white/80 backdrop-blur-md border-b border-gray-200 flex-shrink-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+            <div class="flex items-center space-x-2 cursor-pointer group" onclick="navigate('home')">
+                <div class="bg-indigo-600 p-1.5 rounded-lg group-hover:rotate-12 transition-transform">
+                    <i data-lucide="sparkles" class="text-white w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-bold text-gray-900">Tutor<span class="text-indigo-600">AI</span></span>
+            </div>
+
+            <div class="flex space-x-1 sm:space-x-4">
+                <button id="nav-home" onclick="navigate('home')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium flex items-center space-x-1 transition-colors">
+                    <i data-lucide="home" class="w-[18px] h-[18px] hidden sm:block"></i>
+                    <span>Home</span>
+                </button>
+                <button id="nav-french" onclick="navigate('french')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium flex items-center space-x-1 transition-colors">
+                    <i data-lucide="book-open" class="w-[18px] h-[18px] hidden sm:block"></i>
+                    <span>French</span>
+                </button>
+                <button id="nav-math" onclick="navigate('math')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium flex items-center space-x-1 transition-colors">
+                    <i data-lucide="calculator" class="w-[18px] h-[18px] hidden sm:block"></i>
+                    <span>Math</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 relative w-full h-full">
+        
+        <!-- ================= HOME VIEW ================= -->
+        <div id="view-home" class="absolute inset-0 bg-animated-blue flex items-center justify-center p-6 transition-all duration-500 overflow-y-auto">
+            <div class="max-w-4xl mx-auto w-full my-auto">
+                <div class="text-center mb-16 space-y-4">
+                    <div class="inline-flex items-center justify-center p-4 bg-white/20 backdrop-blur-md rounded-full mb-4 shadow-xl border border-white/30">
+                        <i data-lucide="graduation-cap" class="text-white w-12 h-12 drop-shadow-md"></i>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-extrabold text-white tracking-tight drop-shadow-lg">
+                        Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-200">TutorAI</span>
+                    </h1>
+                    <p class="text-xl text-blue-100 max-w-2xl mx-auto drop-shadow">
+                        Your personal, on-demand AI tutors. Choose a subject below to begin your personalized learning journey today.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto pb-10">
+                    <!-- French Card -->
+                    <button onclick="navigate('french')" class="group relative bg-white p-8 rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 text-left overflow-hidden border-0">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                        <div class="bg-blue-100 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 text-blue-600 group-hover:scale-110 transition-transform shadow-inner">
+                            <i data-lucide="book-open" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Learn French</h3>
+                        <p class="text-gray-500 mb-6 line-clamp-2">Practice conversation, master tricky grammar, and build your vocabulary with a native-level AI tutor.</p>
+                        <div class="flex items-center text-blue-600 font-semibold group-hover:translate-x-2 transition-transform">
+                            Start Learning <i data-lucide="chevron-right" class="w-5 h-5 ml-1"></i>
+                        </div>
+                    </button>
+
+                    <!-- Math Card -->
+                    <button onclick="navigate('math')" class="group relative bg-white p-8 rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 text-left overflow-hidden border-0">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-green-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                        <div class="bg-green-100 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 text-green-700 group-hover:scale-110 transition-transform shadow-inner">
+                            <i data-lucide="calculator" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Learn Math</h3>
+                        <p class="text-gray-500 mb-6 line-clamp-2">Develop logical reasoning and solve complex equations step-by-step with an analytical AI guide.</p>
+                        <div class="flex items-center text-green-700 font-semibold group-hover:translate-x-2 transition-transform">
+                            Start Solving <i data-lucide="chevron-right" class="w-5 h-5 ml-1"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= CHAT VIEW ================= -->
+        <div id="view-chat" class="absolute inset-0 flex flex-col hidden bg-slate-50">
+            <!-- Chat Header -->
+            <div id="chat-header" class="bg-white border-b border-blue-100 p-4 md:p-6 shadow-sm flex-shrink-0">
+                <div class="max-w-4xl mx-auto flex items-center space-x-4">
+                    <div id="chat-header-icon" class="p-3 rounded-xl bg-blue-100 text-blue-600">
+                        <i data-lucide="book-open" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h1 id="chat-title" class="text-xl md:text-2xl font-bold text-blue-900">Madame Dupont - French Tutor</h1>
+                        <p id="chat-desc" class="text-sm md:text-base text-slate-500">Master your French grammar, vocabulary, and conversation skills.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chat-messages-container" class="flex-1 overflow-y-auto p-4 md:p-6 no-scrollbar">
+                <div id="chat-messages" class="max-w-4xl mx-auto space-y-6 flex flex-col pb-4">
+                    <!-- Messages will be injected here by JS -->
+                </div>
+                
+                <!-- Loading Indicator (Hidden by default) -->
+                <div id="chat-loading" class="max-w-4xl mx-auto hidden justify-start mt-6">
+                    <div class="flex max-w-[75%] flex-row items-end">
+                        <div id="loading-avatar" class="flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center mr-3 bg-red-50 text-red-500">
+                            <i data-lucide="bot" class="w-5 h-5"></i>
+                        </div>
+                        <div id="loading-bubble" class="p-4 rounded-2xl bg-white border border-blue-100 rounded-bl-none flex items-center space-x-2 h-[52px]">
+                            <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0ms"></div>
+                            <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 150ms"></div>
+                            <div class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 300ms"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div id="chat-input-wrapper" class="border-t border-blue-100 p-4 bg-white flex-shrink-0">
+                <div class="max-w-4xl mx-auto">
+                    <form id="chat-form" class="relative flex items-center">
+                        <input
+                            type="text"
+                            id="chat-input"
+                            autocomplete="off"
+                            placeholder="Type your message here..."
+                            class="w-full pl-6 pr-14 py-3 md:py-4 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-opacity-50 focus:border-transparent transition-all shadow-sm"
+                        />
+                        <button
+                            type="submit"
+                            id="chat-submit"
+                            disabled
+                            class="absolute right-2 p-2.5 md:p-3 rounded-full text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed bg-blue-600 hover:bg-blue-700"
+                        >
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                    <div class="text-center mt-2">
+                        <span class="text-[10px] md:text-xs text-gray-400 font-medium tracking-wide">
+                            AI can make mistakes. Consider verifying important information.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================
+        // APPLICATION STATE & CONFIGURATION
+        // ==========================================
+        let currentPage = 'home';
+        let isWaitingForResponse = false;
+
+        const config = {
+            french: {
+                title: "Madame Dupont - French Tutor",
+                description: "Master your French grammar, vocabulary, and conversation skills.",
+                icon: "book-open",
+                systemPrompt: `You are a patient, native-level French tutor. Your primary goals are to:
+                    1. Correct any grammar mistakes the user makes gently.
+                    2. Encourage conversational practice.
+                    3. Provide vocabulary translations and contextual examples when asked.
+                    4. Maintain a warm, encouraging, and highly polite tone.`,
+                suggestions: [
+                    "How do I order a coffee in Paris?",
+                    "Explain the difference between 'tu' and 'vous'.",
+                    "I want to practice ordering at a restaurant."
+                ],
+                theme: {
+                    bg: 'bg-slate-50',
+                    headerBorder: 'border-blue-100',
+                    iconBg: 'bg-blue-100',
+                    iconColor: 'text-blue-600',
+                    titleText: 'text-blue-900',
+                    botAvatarBg: 'bg-red-50',
+                    botAvatarIcon: 'text-red-500',
+                    userMsgBg: 'bg-blue-600',
+                    userMsgText: 'text-white',
+                    botMsgBg: 'bg-white',
+                    botMsgText: 'text-slate-800',
+                    sendBtnBg: 'bg-blue-600',
+                    sendBtnHover: 'hover:bg-blue-700',
+                    codeText: 'text-blue-800 font-bold',
+                    ringColor: 'focus:ring-blue-600'
+                }
+            },
+            math: {
+                title: "Prof. Turing - Math Tutor",
+                description: "Break down complex equations and develop your logical reasoning.",
+                icon: "calculator",
+                systemPrompt: `You are an analytical, step-by-step math tutor. Your absolute rules are:
+                    1. NEVER just give the final answer.
+                    2. Ask guiding questions to help the user arrive at the answer themselves.
+                    3. Break down formulas and complex concepts into digestible steps.
+                    4. Focus on logic, process, and mathematical reasoning. Use backticks around formulas for formatting (e.g. \`y = mx + b\`).`,
+                suggestions: [
+                    "I'm stuck on 3x + 5 = 17",
+                    "Can you explain the Pythagorean theorem?",
+                    "What are the steps to find a derivative?"
+                ],
+                theme: {
+                    bg: 'bg-stone-50',
+                    headerBorder: 'border-green-200',
+                    iconBg: 'bg-green-100',
+                    iconColor: 'text-green-700',
+                    titleText: 'text-gray-900',
+                    botAvatarBg: 'bg-green-100',
+                    botAvatarIcon: 'text-green-700',
+                    userMsgBg: 'bg-gray-800',
+                    userMsgText: 'text-white',
+                    botMsgBg: 'bg-white',
+                    botMsgText: 'text-gray-800',
+                    sendBtnBg: 'bg-green-600',
+                    sendBtnHover: 'hover:bg-green-700',
+                    codeText: 'text-green-800 font-serif font-bold text-lg',
+                    ringColor: 'focus:ring-green-600'
+                }
+            }
+        };
+
+        // Chat History Store
+        const chatHistory = {
+            french: [
+                { role: 'system', content: config.french.systemPrompt },
+                { role: 'assistant', content: `Bonjour ! Je suis Madame Dupont, votre professeure de français. Comment puis-je vous aider aujourd'hui ?` }
+            ],
+            math: [
+                { role: 'system', content: config.math.systemPrompt },
+                { role: 'assistant', content: `Welcome! I am your Prof. Turing - Math Tutor. How can we start learning today?` }
+            ]
+        };
+
+        // ==========================================
+        // API LOGIC (GEMINI)
+        // ==========================================
+        const callAI = async (messages, systemPrompt, subject) => {
+            const apiKey = ""; 
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const formattedMessages = messages.filter(m => m.role !== 'system').map(m => ({
+                role: m.role === 'assistant' ? 'model' : 'user',
+                parts: [{ text: m.content }]
+            }));
+
+            const payload = {
+                contents: formattedMessages,
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            
+            for (let i = 0; i <= delays.length; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text || "I'm sorry, I couldn't generate a response.";
+                } catch (error) {
+                    if (i === delays.length) {
+                        return "Sorry, I am having trouble connecting to the AI right now.";
+                    }
+                    await new Promise(res => setTimeout(res, delays[i]));
+                }
+            }
+        };
+
+        // ==========================================
+        // TEXT TO SPEECH LOGIC
+        // ==========================================
+        window.currentUtterance = null;
+        let isSpeechUnlocked = false;
+
+        const speakText = (text, subject) => {
+            if (!('speechSynthesis' in window)) return;
+            
+            window.speechSynthesis.cancel();
+            const cleanText = text.replace(/[*_`#]/g, '');
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            
+            window.currentUtterance = utterance;
+            
+            // Strictly assign French voice for the French tutor
+            const setVoice = () => {
+                const voices = window.speechSynthesis.getVoices();
+                if (subject === 'french') {
+                    // Try to find a French-specific voice engine
+                    const frVoice = voices.find(v => v.lang.toLowerCase().startsWith('fr'));
+                    if (frVoice) {
+                        utterance.voice = frVoice;
+                        utterance.lang = frVoice.lang;
+                    } else {
+                        utterance.lang = 'fr-FR';
+                    }
+                } else {
+                    utterance.lang = 'en-US';
+                }
+                window.speechSynthesis.speak(utterance);
+            };
+
+            if (window.speechSynthesis.getVoices().length === 0) {
+                window.speechSynthesis.addEventListener('voiceschanged', setVoice, { once: true });
+            } else {
+                setVoice();
+            }
+        };
+
+        // ==========================================
+        // DOM MANIPULATION & UI LOGIC
+        // ==========================================
+        
+        lucide.createIcons();
+
+        const viewHome = document.getElementById('view-home');
+        const viewChat = document.getElementById('view-chat');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatMessagesContainer = document.getElementById('chat-messages-container');
+        const chatInput = document.getElementById('chat-input');
+        const chatSubmit = document.getElementById('chat-submit');
+        const chatForm = document.getElementById('chat-form');
+        const chatLoading = document.getElementById('chat-loading');
+
+        window.navigate = (page) => {
+            currentPage = page;
+            ['home', 'french', 'math'].forEach(p => {
+                const btn = document.getElementById(`nav-${p}`);
+                if (p === page) {
+                    if (p === 'home') btn.className = "nav-btn px-3 py-2 rounded-lg text-sm font-medium flex items-center space-x-1 transition-colors bg-gray-100 text-gray-900";
+                    if (p === 'french') btn.className = "nav-btn px-3 py-2 rounded-lg text-sm font-medium flex items-center space-x-1 transition-colors bg-blue-50 text-blue-700";
+                    if (p === 'math') btn.className = "nav-btn px-3 py-2 rounded-lg text-sm font-medium flex items-center space-x-1 transition-colors bg-green-50 text-green-700";
+                } else {
+                    btn.className = "nav-btn px-3 py-2 rounded-lg text-sm font-medium flex items-center space-x-1 transition-colors text-gray-500 hover:bg-gray-50 hover:text-gray-900";
+                }
+            });
+
+            if (page === 'home') {
+                viewHome.classList.remove('hidden');
+                viewChat.classList.add('hidden');
+            } else {
+                viewHome.classList.add('hidden');
+                viewChat.classList.remove('hidden');
+                applyTheme(page);
+                renderChat(page);
+            }
+        };
+
+        const applyTheme = (subject) => {
+            const theme = config[subject].theme;
+            const conf = config[subject];
+            viewChat.className = `absolute inset-0 flex flex-col ${theme.bg}`;
+            document.getElementById('chat-header').className = `bg-white border-b p-4 md:p-6 shadow-sm flex-shrink-0 ${theme.headerBorder}`;
+            document.getElementById('chat-input-wrapper').className = `border-t p-4 bg-white flex-shrink-0 ${theme.headerBorder}`;
+            document.getElementById('chat-header-icon').className = `p-3 rounded-xl ${theme.iconBg} ${theme.iconColor}`;
+            document.getElementById('chat-header-icon').innerHTML = `<i data-lucide="${conf.icon}" class="w-7 h-7"></i>`;
+            document.getElementById('chat-title').className = `text-xl md:text-2xl font-bold ${theme.titleText}`;
+            document.getElementById('chat-title').innerText = conf.title;
+            document.getElementById('chat-desc').innerText = conf.description;
+            chatInput.className = `w-full pl-6 pr-14 py-3 md:py-4 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-opacity-50 focus:border-transparent transition-all shadow-sm ${theme.ringColor}`;
+            chatSubmit.className = `absolute right-2 p-2.5 md:p-3 rounded-full text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${theme.sendBtnBg} ${theme.sendBtnHover}`;
+            document.getElementById('loading-avatar').className = `flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center mr-3 ${theme.botAvatarBg} ${theme.botAvatarIcon}`;
+            document.getElementById('loading-bubble').className = `p-4 rounded-2xl bg-white border rounded-tl-none flex items-center space-x-2 h-[52px] ${theme.headerBorder}`;
+            lucide.createIcons();
+        };
+
+        const formatMessageHTML = (text, themeCodeText) => {
+            const parts = text.split(/`([^`]+)`/g);
+            return parts.map((part, i) => {
+                if (i % 2 === 1) return `<code class="px-2 py-1 rounded bg-black/10 font-mono ${themeCodeText}">${part}</code>`;
+                const div = document.createElement('div');
+                div.innerText = part;
+                return div.innerHTML; 
+            }).join('');
+        };
+
+        const renderChat = (subject) => {
+            chatMessages.innerHTML = '';
+            const history = chatHistory[subject];
+            const theme = config[subject].theme;
+            history.forEach(msg => { if (msg.role !== 'system') appendMessageToDOM(msg, subject); });
+            if (history.length === 2) {
+                const suggestionsContainer = document.createElement('div');
+                suggestionsContainer.className = "flex flex-wrap gap-2 mt-6 justify-center suggestion-chips";
+                config[subject].suggestions.forEach(sugg => {
+                    const btn = document.createElement('button');
+                    btn.className = `text-sm px-4 py-2 rounded-full border transition-all duration-200 hover:-translate-y-0.5 shadow-sm hover:shadow-md hover:bg-opacity-80 ${theme.botMsgBg} ${theme.botMsgText} ${theme.headerBorder}`;
+                    btn.innerText = `✨ ${sugg}`;
+                    btn.onclick = () => { chatInput.value = sugg; handleSend(new Event('submit')); };
+                    suggestionsContainer.appendChild(btn);
+                });
+                chatMessages.appendChild(suggestionsContainer);
+            }
+            scrollToBottom();
+            lucide.createIcons();
+        };
+
+        const appendMessageToDOM = (msg, subject) => {
+            const theme = config[subject].theme;
+            const isUser = msg.role === 'user';
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `flex ${isUser ? 'justify-end' : 'justify-start'} w-full animate-fade-in-up`;
+            const innerFlex = document.createElement('div');
+            innerFlex.className = `flex max-w-[85%] md:max-w-[75%] items-end ${isUser ? 'flex-row-reverse' : 'flex-row'}`;
+            const avatar = document.createElement('div');
+            avatar.className = `flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center ${isUser ? theme.userMsgBg + ' ml-3' : theme.botAvatarBg + ' mr-3'} ${isUser ? 'text-white' : theme.botAvatarIcon}`;
+            avatar.innerHTML = isUser ? '<i data-lucide="user" class="w-5 h-5"></i>' : '<i data-lucide="bot" class="w-5 h-5"></i>';
+            const bubble = document.createElement('div');
+            bubble.className = `p-4 rounded-2xl shadow-sm ${isUser ? `${theme.userMsgBg} ${theme.userMsgText} rounded-br-none` : `${theme.botMsgBg} ${theme.botMsgText} border ${theme.headerBorder} rounded-bl-none`}`;
+            const textPara = document.createElement('p');
+            textPara.className = "whitespace-pre-wrap leading-relaxed";
+            textPara.innerHTML = formatMessageHTML(msg.content, theme.codeText);
+            bubble.appendChild(textPara);
+            if (!isUser) {
+                const listenBtn = document.createElement('button');
+                listenBtn.className = `mt-2 p-1.5 -ml-1.5 rounded-lg hover:bg-black/5 transition-colors opacity-60 hover:opacity-100 flex items-center gap-1.5 text-xs font-bold ${theme.botAvatarIcon}`;
+                listenBtn.innerHTML = '<i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Listen';
+                listenBtn.onclick = () => speakText(msg.content, subject);
+                bubble.appendChild(listenBtn);
+            }
+            innerFlex.appendChild(avatar);
+            innerFlex.appendChild(bubble);
+            msgDiv.appendChild(innerFlex);
+            chatMessages.appendChild(msgDiv);
+        };
+
+        const scrollToBottom = () => chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+
+        const handleSend = async (e) => {
+            if (e) e.preventDefault();
+            if (!isSpeechUnlocked && 'speechSynthesis' in window) {
+                const unlock = new SpeechSynthesisUtterance('');
+                unlock.volume = 0;
+                window.speechSynthesis.speak(unlock);
+                isSpeechUnlocked = true;
+            }
+            const text = chatInput.value.trim();
+            if (!text || isWaitingForResponse) return;
+            const subject = currentPage;
+            const history = chatHistory[subject];
+            const conf = config[subject];
+            const chips = document.querySelector('.suggestion-chips');
+            if (chips) chips.remove();
+            const userMsg = { role: 'user', content: text };
+            history.push(userMsg);
+            appendMessageToDOM(userMsg, subject);
+            chatInput.value = '';
+            chatSubmit.disabled = true;
+            isWaitingForResponse = true;
+            chatLoading.classList.remove('hidden');
+            chatLoading.classList.add('flex');
+            scrollToBottom();
+            lucide.createIcons();
+            try {
+                const responseText = await callAI(history, conf.systemPrompt, subject);
+                const aiMsg = { role: 'assistant', content: responseText };
+                history.push(aiMsg);
+                chatLoading.classList.add('hidden');
+                chatLoading.classList.remove('flex');
+                appendMessageToDOM(aiMsg, subject);
+                speakText(responseText, subject);
+            } catch (error) {
+                chatLoading.classList.add('hidden');
+                chatLoading.classList.remove('flex');
+                appendMessageToDOM({ role: 'assistant', content: "Sorry, I encountered an error." }, subject);
+            } finally {
+                isWaitingForResponse = false;
+                chatSubmit.disabled = false;
+                scrollToBottom();
+                lucide.createIcons();
+            }
+        };
+
+        chatInput.addEventListener('input', () => chatSubmit.disabled = chatInput.value.trim().length === 0 || isWaitingForResponse);
+        chatForm.addEventListener('submit', handleSend);
+        const style = document.createElement('style');
+        style.innerHTML = `@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } } .animate-fade-in-up { animation: fadeInUp 0.3s ease-out forwards; }`;
+        document.head.appendChild(style);
+        navigate('home');
+    </script>
+</body>
+</html>
